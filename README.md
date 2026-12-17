@@ -255,6 +255,8 @@ node dist/cli.js --stdin < examples/sloppy-pr.diff
 
 The test suite covers diff parsing, every rule family, CLI flags and exit codes, and a real temporary git repository (staged, worktree and `--base` modes).
 
+This repository's own CI workflow is kept in [`templates/diff-vet.yml`](templates/diff-vet.yml) — copy it to `.github/workflows/` to enable it (see [`templates/README.md`](templates/README.md)).
+
 ## License
 
 MIT © 2026 angleCompany. See [LICENSE](LICENSE).

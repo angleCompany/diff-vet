@@ -255,6 +255,8 @@ node dist/cli.js --stdin < examples/sloppy-pr.diff
 
 테스트는 diff 파싱, 규칙 묶음 전부, CLI 플래그와 종료 코드, 그리고 실제 임시 git 저장소(staged·worktree·`--base`)를 다룹니다.
 
+이 저장소의 CI 워크플로는 [`templates/diff-vet.yml`](templates/diff-vet.yml)에 있습니다. 활성화하려면 `.github/workflows/`로 복사하세요([`templates/README.md`](templates/README.md) 참고).
+
 ## 라이선스
 
 MIT © 2026 angleCompany. [LICENSE](LICENSE) 참고.
