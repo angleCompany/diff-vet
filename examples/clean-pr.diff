@@ -1,0 +1,70 @@
+diff --git a/jobs/sync.py b/jobs/sync.py
+index db2f619..e47143b 100644
+--- a/jobs/sync.py
++++ b/jobs/sync.py
+@@ -1,7 +1,12 @@
++import logging
+ import os
+ 
+ 
+ def sync_all(rows):
+     for row in rows:
+-        push(row)
++        try:
++            push(row)
++        except ValueError as e:
++            logging.warning("skipping invalid row %s: %s", row, e)
++            raise
+     return len(rows)
+diff --git a/src/main/java/com/acme/auth/SessionService.java b/src/main/java/com/acme/auth/SessionService.java
+index c547052..1eca416 100644
+--- a/src/main/java/com/acme/auth/SessionService.java
++++ b/src/main/java/com/acme/auth/SessionService.java
+@@ -13,8 +13,9 @@ public class SessionService {
+ 
+     @Transactional
+     public Session open(String token) {
+-        if (token == null || token.isBlank()) {
+-            throw new IllegalArgumentException("token required");
++        Validation.requireToken(token);
++        if (!auth.hasRole("ADMIN")) {
++            throw new ForbiddenException();
+         }
+         try {
+             return repo.findByToken(token);
+diff --git a/src/main/java/com/acme/billing/RefundService.java b/src/main/java/com/acme/billing/RefundService.java
+index 863eb32..2961bb2 100644
+--- a/src/main/java/com/acme/billing/RefundService.java
++++ b/src/main/java/com/acme/billing/RefundService.java
+@@ -8,9 +8,17 @@ public class RefundService {
+     }
+ 
+     public Refund refund(String orderId, long amount) {
++        if (orderId == null || orderId.isBlank()) {
++            throw new IllegalArgumentException("orderId required");
++        }
+         if (amount <= 0) {
+             throw new IllegalArgumentException("amount must be positive");
+         }
+-        return gateway.refund(orderId, amount);
++        try {
++            return gateway.refund(orderId, amount);
++        } catch (GatewayException e) {
++            log.error("refund failed for {}", orderId, e);
++            throw new IllegalStateException("refund failed", e);
++        }
+     }
+ }
+diff --git a/tests/checkout.test.ts b/tests/checkout.test.ts
+index be95f6d..2e4331f 100644
+--- a/tests/checkout.test.ts
++++ b/tests/checkout.test.ts
+@@ -5,4 +5,8 @@ describe('checkout', () => {
+     const order = await checkout(cart);
+     expect(order.total).toBe(19900);
+   });
++
++  it('rejects an empty cart', async () => {
++    await expect(checkout(emptyCart)).rejects.toThrow('cart is empty');
++  });
+ });

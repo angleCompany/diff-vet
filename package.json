@@ -1,0 +1,54 @@
+{
+  "name": "diff-vet",
+  "version": "0.1.0",
+  "description": "Vet AI-generated diffs before your reviewers do. Catches silently deleted guards and fake tests that +line linters miss.",
+  "keywords": [
+    "ai",
+    "code-review",
+    "diff",
+    "cli",
+    "linter",
+    "pull-request",
+    "codex",
+    "claude-code",
+    "static-analysis",
+    "github-actions"
+  ],
+  "license": "MIT",
+  "author": "angleCompany",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/angleCompany/diff-vet.git"
+  },
+  "homepage": "https://github.com/angleCompany/diff-vet#readme",
+  "bugs": {
+    "url": "https://github.com/angleCompany/diff-vet/issues"
+  },
+  "bin": {
+    "diff-vet": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "README.ko.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:test": "tsc -p tsconfig.test.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && npm run build:test && node --test build/test/*.test.js",
+    "prepublishOnly": "npm run build",
+    "vet": "node dist/cli.js",
+    "vet:staged": "node dist/cli.js --staged"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "typescript": "^5.6.3"
+  }
+}
