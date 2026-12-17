@@ -70,6 +70,14 @@ npm install -g diff-vet
 
 Node 18+ 필요. 런타임 의존성 0개, 네트워크 호출 없음, 텔레메트리 없음.
 
+> **아직 npm에 없습니다.** 첫 배포 전이라 `npx diff-vet`은 404가 납니다. 그때까지는 소스에서 실행하세요.
+>
+> ```bash
+> git clone https://github.com/angleCompany/diff-vet.git && cd diff-vet
+> npm ci && npm run build
+> node dist/cli.js --staged        # 또는 npm link 후 diff-vet
+> ```
+
 ## 사용법
 
 ```bash

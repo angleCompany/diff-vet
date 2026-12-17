@@ -70,6 +70,14 @@ npm install -g diff-vet
 
 Requires Node 18+. No runtime dependencies, no network calls, no telemetry.
 
+> **Not on npm yet.** The first publish is still pending, so `npx diff-vet` will 404 until it lands. Until then, run it from source:
+>
+> ```bash
+> git clone https://github.com/angleCompany/diff-vet.git && cd diff-vet
+> npm ci && npm run build
+> node dist/cli.js --staged        # or: npm link  →  diff-vet
+> ```
+
 ## Usage
 
 ```bash
