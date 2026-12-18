@@ -128,7 +128,7 @@ test('--init-action writes a workflow file and refuses to overwrite it', () => {
   const target = join(dir, '.github', 'workflows', 'diff-vet.yml');
   assert.ok(existsSync(target));
   const yaml = readFileSync(target, 'utf8');
-  assert.match(yaml, /npx -y diff-vet@latest/);
+  assert.match(yaml, /npx -y @anglecompany\/diff-vet@latest/);
   assert.match(yaml, /--format github-pr/);
   assert.match(yaml, /fetch-depth: 0/);
 

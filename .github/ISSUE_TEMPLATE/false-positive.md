@@ -17,7 +17,7 @@ labels: false-positive
 <!-- what the code actually does, and what the tool misunderstood -->
 
 **diff-vet version and Node version**
-<!-- npx diff-vet --version ; node -v -->
+<!-- npx @anglecompany/diff-vet --version ; node -v -->
 
 **Command used**
-<!-- e.g. npx diff-vet --base origin/main --format json -->
+<!-- e.g. npx @anglecompany/diff-vet --base origin/main --format json -->

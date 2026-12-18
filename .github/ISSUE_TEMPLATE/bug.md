@@ -15,4 +15,4 @@ labels: bug
 ```
 
 **Environment**
-<!-- npx diff-vet --version, node -v, OS -->
+<!-- npx @anglecompany/diff-vet --version, node -v, OS -->

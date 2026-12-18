@@ -68,7 +68,7 @@ jobs:
           node-version: 20
       - name: diff-vet
         run: >-
-          npx -y diff-vet@latest
+          npx -y @anglecompany/diff-vet@latest
           --base origin/\${{ github.event.pull_request.base.ref }}
           --format github-pr
           --fail-on warn

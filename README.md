@@ -12,7 +12,7 @@ AI now writes more code than anyone has time to read. The expensive mistakes are
 `diff-vet` is a diff reviewer for that world. It reads **both sides** of a git diff — `-` lines and `+` lines — and answers one question: *what did this change stop doing?*
 
 ```
-$ npx diff-vet --staged
+$ npx @anglecompany/diff-vet --staged
 ```
 
 ```
@@ -43,7 +43,7 @@ Verdict    Risky
 That is the exact output for [`examples/pr-review.diff`](examples/pr-review.diff) — a small, believable AI pull request. [`examples/sloppy-pr.diff`](examples/sloppy-pr.diff) is the worst case (16 findings, score 0), and [`examples/clean-pr.diff`](examples/clean-pr.diff) scores 100 and exits 0. Try them:
 
 ```bash
-npx diff-vet --stdin < examples/pr-review.diff
+npx @anglecompany/diff-vet --stdin < examples/pr-review.diff
 ```
 
 ## Why added-line linters miss the expensive bugs
@@ -62,15 +62,15 @@ npx diff-vet --stdin < examples/pr-review.diff
 
 ```bash
 # one-off, no install
-npx diff-vet
+npx @anglecompany/diff-vet
 
 # or globally
-npm install -g diff-vet
+npm install -g @anglecompany/diff-vet
 ```
 
 Requires Node 18+. No runtime dependencies, no network calls, no telemetry.
 
-> **Not on npm yet.** The first publish is still pending, so `npx diff-vet` will 404 until it lands. Until then, run it from source:
+> **On npm:** [`@anglecompany/diff-vet`](https://www.npmjs.com/package/@anglecompany/diff-vet). The package is scoped because npm blocks the unscoped `diff-vet` as too similar to the existing `diffvet`. Prefer a local checkout?
 >
 > ```bash
 > git clone https://github.com/angleCompany/diff-vet.git && cd diff-vet
@@ -162,7 +162,7 @@ Exit codes: `0` nothing blocking, `1` blocking findings, `2` usage error / not a
 ## GitHub Actions
 
 ```bash
-npx diff-vet --init-action
+npx @anglecompany/diff-vet --init-action
 ```
 
 writes `.github/workflows/diff-vet.yml`, which annotates the PR diff itself:
@@ -183,7 +183,7 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - run: npx -y diff-vet@latest --base origin/${{ github.event.pull_request.base.ref }} --format github-pr --fail-on warn
+      - run: npx -y @anglecompany/diff-vet@latest --base origin/${{ github.event.pull_request.base.ref }} --format github-pr --fail-on warn
 ```
 
 With `--format github-pr` every finding becomes a review annotation on the exact file and line, and the run also appends a markdown table to the job summary. Add `--fail-on warn` only after you have burned down the existing warnings.
@@ -237,7 +237,7 @@ Start at 100 and subtract per rule: `error` −15, `warn` −6, `info` −2, cou
 
 ## Design principles
 
-- **Zero runtime dependencies.** Node built-ins only, so `npx diff-vet` starts in milliseconds and never pulls a supply chain into your CI.
+- **Zero runtime dependencies.** Node built-ins only, so `npx @anglecompany/diff-vet` starts in milliseconds and never pulls a supply chain into your CI.
 - **Diff-only.** It reads the diff you give it (git, or stdin) and nothing else — no full checkout needed, no network, no telemetry, no account.
 - **Both sides or it doesn't ship.** Any rule that cannot look at removed lines is a rule this project does not need.
 - **Quiet by default about style.** It reports what changes behaviour, not what changes taste. `--ignore` is one flag away when you disagree.

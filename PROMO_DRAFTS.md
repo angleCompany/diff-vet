@@ -5,7 +5,7 @@
 > Posting anywhere public is an outward action in his name, so it waits for his go.
 >
 > Before posting, check:
-> - [ ] `npm view diff-vet` succeeds (npm publish done) — every draft below says `npx diff-vet`.
+> - [ ] `npm view diff-vet` succeeds (npm publish done) — every draft below says `npx @anglecompany/diff-vet`.
 > - [ ] Repo is public and the README renders (badges, examples links, rule tables).
 > - [ ] `gh repo edit` description/topics applied.
 > - [ ] Optional but strongly recommended: a 15–20s terminal GIF at the top of the README.
@@ -27,7 +27,7 @@ I review a lot of AI-generated pull requests. The `+` lines are usually fine —
 diff-vet reads both sides of a git diff and reports when a guard disappears, or when its body was replaced by `return null` / `pass` / a log line / a `// TODO`. It also flags the test version of the same problem: `expect(x).toBe(x)`, tests with zero assertions, tests that were newly `.skip`ped, and concrete assertions downgraded to `toBeDefined()`.
 
 Implementation notes, since HN will ask:
-- TypeScript, zero runtime dependencies, Node 18+. `npx diff-vet` and it's done.
+- TypeScript, zero runtime dependencies, Node 18+. `npx @anglecompany/diff-vet` and it's done.
 - 33 rules. Java/Spring, TS/JS, Python, Go, plus universal ones (AI chat remnants, secrets, local paths).
 - No AST, no compiler, no network. It is a heuristic diff reader over `-`/`+` hunks. It suppresses a finding when the same block adds another guard, so moved guards do not produce noise.
 - Output: text, JSON, or GitHub annotations (`--format github-pr`, with a job summary).
@@ -69,8 +69,8 @@ So I wrote `diff-vet`: it parses the whole hunk and compares removed guards agai
 It also handles fake tests: tautologies (`expect(x).toBe(x)`, `assertTrue(true)`), added test bodies with zero assertions, newly skipped tests, and assertions weakened from `toBe(3)` to `toBeDefined()`.
 
 ```bash
-npx diff-vet --staged
-npx diff-vet --base origin/main --format github-pr
+npx @anglecompany/diff-vet --staged
+npx @anglecompany/diff-vet --base origin/main --format github-pr
 ```
 
 TypeScript, no runtime deps, 33 rules across Java/Spring, TS/JS, Python, Go. MIT, PRs welcome.
@@ -147,8 +147,8 @@ And the test equivalent, which AI is *very* good at:
 
 **5/**
 ```
-npx diff-vet --staged
-npx diff-vet --base origin/main --format github-pr
+npx @anglecompany/diff-vet --staged
+npx @anglecompany/diff-vet --base origin/main --format github-pr
 ```
 
 TypeScript · 0 runtime deps · Java/Spring, TS/JS, Python, Go · 33 rules
@@ -175,7 +175,7 @@ AI 코딩 도구를 쓰면서 리뷰 방식이 하나 바뀌었습니다. 추가
 `+` 줄만 보는 린터는 이걸 못 잡습니다. 줄이 없으니까요. 그래서 diff의 양쪽을 같이 보는 CLI를 만들었습니다.
 
 ```
-$ npx diff-vet --staged
+$ npx @anglecompany/diff-vet --staged
 
 src/api/checkout.ts
       5  ✖ error silent-deletion/guard
@@ -216,5 +216,5 @@ src/api/checkout.ts
 - *"This is just regexes"* → Correct, it is heuristics over diff hunks, no AST. The part that is not regex is comparing removed guards with what replaced them and staying quiet when a guard moved. False positives are the metric I care about.
 - *"My team uses X"* → Good, keep it. diff-vet's angle is the `-` lines; it can run next to anything.
 - *"Does it work on <language>?"* → Rules for Java/Kotlin, TS/JS, Python, Go today; the engine is language-agnostic (diff parsing + guard model), adding a language is one file.
-- *"npm install failed"* → check Node ≥18; `npx -y diff-vet@latest`.
+- *"npm install failed"* → check Node ≥18; `npx -y @anglecompany/diff-vet@latest`.
 - *"Can it block merges?"* → `--fail-on warn` in the Action; start non-blocking.

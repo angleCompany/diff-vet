@@ -12,7 +12,7 @@ AI는 사람이 읽을 수 있는 속도보다 빠르게 코드를 씁니다. �
 `diff-vet`은 그런 환경을 위한 diff 리뷰어입니다. git diff의 **양쪽**을 읽습니다. `-` 줄과 `+` 줄을 함께 보고 한 가지를 답합니다. *이 변경은 무엇을 하지 않게 되었는가?*
 
 ```
-$ npx diff-vet --staged
+$ npx @anglecompany/diff-vet --staged
 ```
 
 ```
@@ -43,7 +43,7 @@ Verdict    Risky
 위 출력은 [`examples/pr-review.diff`](examples/pr-review.diff)의 실제 결과입니다. [`examples/sloppy-pr.diff`](examples/sloppy-pr.diff)는 최악의 경우(16건, 점수 0), [`examples/clean-pr.diff`](examples/clean-pr.diff)는 100점에 exit 0입니다.
 
 ```bash
-npx diff-vet --stdin < examples/pr-review.diff
+npx @anglecompany/diff-vet --stdin < examples/pr-review.diff
 ```
 
 ## 추가된 줄만 보는 린터가 놓치는 것
@@ -62,15 +62,15 @@ npx diff-vet --stdin < examples/pr-review.diff
 
 ```bash
 # 설치 없이 한 번만
-npx diff-vet
+npx @anglecompany/diff-vet
 
 # 또는 전역 설치
-npm install -g diff-vet
+npm install -g @anglecompany/diff-vet
 ```
 
 Node 18+ 필요. 런타임 의존성 0개, 네트워크 호출 없음, 텔레메트리 없음.
 
-> **아직 npm에 없습니다.** 첫 배포 전이라 `npx diff-vet`은 404가 납니다. 그때까지는 소스에서 실행하세요.
+> **npm에 올라갔습니다:** [`@anglecompany/diff-vet`](https://www.npmjs.com/package/@anglecompany/diff-vet). 기존 `diffvet` 패키지와 이름이 비슷해 npm이 비스코프 이름을 막아 스코프를 붙였습니다. 소스에서 바로 실행하려면:
 >
 > ```bash
 > git clone https://github.com/angleCompany/diff-vet.git && cd diff-vet
@@ -162,7 +162,7 @@ git show HEAD~1 | diff-vet --stdin
 ## GitHub Actions
 
 ```bash
-npx diff-vet --init-action
+npx @anglecompany/diff-vet --init-action
 ```
 
 PR diff 자체에 애노테이션을 다는 워크플로를 만들어 줍니다.
@@ -183,7 +183,7 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - run: npx -y diff-vet@latest --base origin/${{ github.event.pull_request.base.ref }} --format github-pr --fail-on warn
+      - run: npx -y @anglecompany/diff-vet@latest --base origin/${{ github.event.pull_request.base.ref }} --format github-pr --fail-on warn
 ```
 
 `--format github-pr`을 주면 각 발견이 정확한 파일·줄에 리뷰 애노테이션으로 달리고, 잡 요약에 마크다운 표가 추가됩니다. `--fail-on warn`은 기존 경고를 정리한 뒤에 켜는 편이 좋습니다.
@@ -237,7 +237,7 @@ console.log(renderGithubPr(result));               // 또는 renderText / render
 
 ## 설계 원칙
 
-- **런타임 의존성 0개.** Node 내장 모듈만 씁니다. `npx diff-vet`이 밀리초 단위로 뜨고, CI에 공급망을 끌어들이지 않습니다.
+- **런타임 의존성 0개.** Node 내장 모듈만 씁니다. `npx @anglecompany/diff-vet`이 밀리초 단위로 뜨고, CI에 공급망을 끌어들이지 않습니다.
 - **diff만 본다.** 건네준 diff(git 또는 stdin)만 읽습니다. 전체 체크아웃도, 네트워크도, 텔레메트리도, 계정도 필요 없습니다.
 - **양쪽을 못 보는 규칙은 넣지 않는다.** 삭제된 줄을 볼 수 없는 규칙은 이 프로젝트에 필요 없습니다.
 - **스타일에 대해서는 조용하다.** 취향이 아니라 동작이 바뀌는 것만 보고합니다. 동의하지 않으면 `--ignore` 한 번이면 됩니다.
